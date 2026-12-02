@@ -24,6 +24,10 @@ jobs:
       - name: Generate Android project
         run: flutter create . --project-name digestive_journey --org com.example --platforms android
 
+      - name: Set Arabic app name
+        run: |
+          sed -i 's/android:label="[^"]*"/android:label="رحلة داخل جسم الانسان"/' android/app/src/main/AndroidManifest.xml
+
       - name: Allow text-to-speech (Android 11+)
         run: |
           sed -i 's#<application#<queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>\n    <application#' android/app/src/main/AndroidManifest.xml
